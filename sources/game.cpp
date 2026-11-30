@@ -262,7 +262,7 @@ bool Game::playGame(Pet &pet)
             cout << "DAY " << day << "로 이동합니다." << endl;
 
             // 새로운 날 이동할 때 랜덤 이벤트 발생
-            pet.randomEvent();
+            event.randomEvent(pet);
         }
 
         else if (choice == 2)

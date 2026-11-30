@@ -2,10 +2,12 @@
 
 #include "pet.h"
 #include "care.h"
+#include "event.h"
 
 class Game {
 private:
     Care care;
+    Event event;
     int day;  
     
 public:

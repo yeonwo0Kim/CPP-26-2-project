@@ -32,6 +32,7 @@ struct CareRecord {
 
 class Pet {
     friend class Care;
+    friend class Event;
 
 private:
     string name;
@@ -58,6 +59,4 @@ public:
     void nextDay();
     void resetDailyRecord();
     int getRaisingDays();
-
-    void randomEvent();
 };
