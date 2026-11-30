@@ -1,7 +1,11 @@
+#pragma once
+
 #include "pet.h"
+#include "care.h"
 
 class Game {
 private:
+    Care care;
     int day;  
     
 public:

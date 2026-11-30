@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <string>
 using namespace std;
@@ -29,6 +31,8 @@ struct CareRecord {
 };
 
 class Pet {
+    friend class Care;
+
 private:
     string name;
     PetType type;
@@ -49,12 +53,6 @@ public:
     void showNeeds();
     void showGameScreen(int day);
     void showStatus();
-
-    void giveFood();
-    void playWithPet();
-    void washPet();
-    void sleepPet();
-    void talkWithPet();
 
     void showDailyResult(int day);
     void nextDay();

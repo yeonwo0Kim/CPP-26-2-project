@@ -181,19 +181,19 @@ bool Game::playGame(Pet &pet)
         switch (menu)
         {
         case 1:
-            pet.giveFood();
+            care.giveFood(pet);
             break;
         case 2:
-            pet.playWithPet();
+            care.playWithPet(pet);
             break;
         case 3:
-            pet.washPet();
+            care.washPet(pet);
             break;
         case 4:
-            pet.sleepPet();
+            care.sleepPet(pet);
             break;
         case 5:
-            pet.talkWithPet();
+            care.talkWithPet(pet);
             break;
         case 6:
             pet.showStatus();
