@@ -33,6 +33,7 @@ struct CareRecord {
 class Pet {
     friend class Care;
     friend class Event;
+    friend class Display;
 
 private:
     string name;
@@ -47,15 +48,15 @@ public:
     Pet(string name, PetType type, int raisingDays);
 
     void setInitialStatus();
-    void showType();
-    void showBar(string title, int value);
-    void showPet();
-    void showInfo();
-    void showNeeds();
-    void showGameScreen(int day);
-    void showStatus();
+    // void showType();
+    // void showBar(string title, int value);
+    // void showPet();
+    // void showInfo();
+    // void showNeeds();
+    // void showGameScreen(int day);
+    // void showStatus();
 
-    void showDailyResult(int day);
+    // void showDailyResult(int day);
     void nextDay();
     void resetDailyRecord();
     int getRaisingDays();

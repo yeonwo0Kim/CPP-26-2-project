@@ -90,22 +90,6 @@ Game::Game()
     srand(time(nullptr));
 }
 
-// 메인 메뉴 출력
-void Game::showMainMenu()
-{
-    cout << "\n======================================" << endl;
-    cout << "             MY LITTLE PET" << endl;
-    cout << "=======================================" << endl;
-
-    cout << "\n          나만의 펫을 키워보세요!" << endl;
-    cout << "\n                  (｡･ω･｡)" << endl;
-    cout << "\n"
-         << endl;
-
-    cout << "1. 새 게임 시작" << endl;
-    cout << "2. 종료" << endl;
-}
-
 // 게임 시작
 void Game::start()
 {
@@ -113,7 +97,7 @@ void Game::start()
 
     while (true)
     {
-        showMainMenu();
+        display.showMainMenu();
 
         cout << endl;
         cout << "\n선택 : ";
@@ -148,7 +132,7 @@ void Game::startNewGame()
 
         Pet pet = createPet();
 
-        pet.showInfo();
+        display.showInfo(pet);
 
         // 새로운 펫 생성 여부 확인
         if (!playGame(pet)) {
@@ -165,7 +149,7 @@ bool Game::playGame(Pet &pet)
     // 현재 기능 사용하는 게임 화면
     while (true)
     {
-        pet.showGameScreen(day);
+        display.showGameScreen(pet, day);
 
         cout << "\n선택 : ";
         menu = inputNumber();
@@ -196,7 +180,7 @@ bool Game::playGame(Pet &pet)
             care.talkWithPet(pet);
             break;
         case 6:
-            pet.showStatus();
+            display.showStatus(pet);
             break;
         case 7:
             if (endDay(pet))
@@ -225,7 +209,7 @@ bool Game::playGame(Pet &pet)
     {
 
         // 하루 정산 화면
-        pet.showDailyResult(day);
+        display.showDailyResult(pet, day);
 
         // 육성 기간 종료 확인
         if (day >= pet.getRaisingDays())

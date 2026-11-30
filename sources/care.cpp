@@ -1,4 +1,5 @@
 #include "care.h"
+#include "display.h"
 #include "input.h"
 #include <iostream>
 using namespace std;
@@ -52,7 +53,7 @@ void Care::giveFood(Pet& pet)
     cout << "\n"
          << pet.name << "가 맛있게 밥을 먹었습니다!" << endl;
     cout << endl;
-    pet.showPet();
+    display.showPet(pet);
     cout << "                 \"잘 먹었어요!\"" << endl;
 
     cout << "\n"
@@ -181,7 +182,7 @@ void Care::playWithPet(Pet& pet)
         pet.status.fatigue = 100;
 
     // 기존 공통 반응 삭제
-    pet.showPet();
+    display.showPet(pet);
     cout << "                 \"정말 재미있어요!\"" << endl;
 
     cout << "\n[ 상태 변화 ]" << endl;
@@ -257,7 +258,7 @@ void Care::washPet(Pet& pet)
     cout << "\n"
          << pet.name << "를 깨끗하게 씻겨주었습니다!" << endl;
 
-    pet.showPet();
+    display.showPet(pet);
     cout << "                 \"상쾌해요!\"" << endl;
 
     cout << "\n[ 상태 변화 ]" << endl;
@@ -320,7 +321,7 @@ void Care::sleepPet(Pet& pet)
     cout << "\n"
          << pet.name << "가 잠자리에 들었습니다..." << endl;
 
-    pet.showPet();
+    display.showPet(pet);
     cout << "                 \"잘 자요... Zzz\"" << endl;
 
     // 잠을 자면서 상태 변화
@@ -339,7 +340,7 @@ void Care::sleepPet(Pet& pet)
     cout << "\n"
          << pet.name << "가 푹 자고 일어났습니다!" << endl;
 
-    pet.showPet();
+    display.showPet(pet);
     cout << "                 \"잘 잤어요!\"" << endl;
 
     cout << "\n[ 상태 변화 ]" << endl;
@@ -426,7 +427,7 @@ void Care::talkWithPet(Pet& pet)
     if (pet.status.intimacy > 100)
         pet.status.intimacy = 100;
 
-    pet.showPet();
+    display.showPet(pet);
 
     cout << "\n[ 상태 변화 ]" << endl;
     cout << "기분   : " << beforeMood << " -> " << pet.status.mood << endl;
